@@ -1,7 +1,7 @@
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const catalog=JSON.parse(readFileSync('apps/web/src/api-catalog.json','utf8'));
-assert.equal(catalog.length,86,'All distinct discovered backend route-method templates must be present');
+assert.equal(catalog.length,106,'All distinct discovered backend route-method templates must be present');
 assert.equal(new Set(catalog.map(a=>a.id)).size,catalog.length);
 const supported=['GET','POST','PUT','PATCH','DELETE'];
 for(const op of catalog){

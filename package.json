@@ -18,6 +18,7 @@
     "test": "npm run audit:integration && npm run test:contracts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "gh-pages": "^6.3.0"
   }
 }

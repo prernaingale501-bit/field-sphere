@@ -1,5 +1,9 @@
 [
   {
+    "id": "GET /health",
+    "query": []
+  },
+  {
     "id": "POST /login",
     "query": []
   },
@@ -77,6 +81,10 @@
     "query": []
   },
   {
+    "id": "PATCH /locations/geofences/{id}",
+    "query": []
+  },
+  {
     "id": "GET /locations/geofences",
     "query": []
   },
@@ -112,6 +120,14 @@
   {
     "id": "POST /attendance/check-out",
     "query": []
+  },
+  {
+    "id": "GET /locations/site-stays",
+    "query": [
+      "geofence_id",
+      "user_id",
+      "site_group"
+    ]
   },
   {
     "id": "GET /attendance",
@@ -298,6 +314,136 @@
     "query": []
   },
   {
+    "id": "POST /clients",
+    "query": []
+  },
+  {
+    "id": "POST /beats",
+    "query": []
+  },
+  {
+    "id": "GET /beats",
+    "query": [
+      "work_date"
+    ]
+  },
+  {
+    "id": "GET /beats/{id}",
+    "query": []
+  },
+  {
+    "id": "POST /visits",
+    "query": []
+  },
+  {
+    "id": "POST /visits/{id}/check-out",
+    "query": []
+  },
+  {
+    "id": "GET /beats/{id}",
+    "query": []
+  },
+  {
+    "id": "POST /beats/{id}/cancel",
+    "query": []
+  },
+  {
+    "id": "POST /product-categories",
+    "query": []
+  },
+  {
+    "id": "PATCH /product-categories/{id}",
+    "query": []
+  },
+  {
+    "id": "GET /product-categories",
+    "query": []
+  },
+  {
+    "id": "POST /products",
+    "query": []
+  },
+  {
+    "id": "PATCH /products/{id}",
+    "query": []
+  },
+  {
+    "id": "GET /products",
+    "query": [
+      "category_id"
+    ]
+  },
+  {
+    "id": "POST /orders",
+    "query": []
+  },
+  {
+    "id": "GET /orders",
+    "query": [
+      "client_id"
+    ]
+  },
+  {
+    "id": "POST /orders/{id}/payments",
+    "query": []
+  },
+  {
+    "id": "POST /orders/{id}/payments",
+    "query": []
+  },
+  {
+    "id": "GET /orders/{id}",
+    "query": []
+  },
+  {
+    "id": "GET /reports/sales",
+    "query": [
+      "from",
+      "to",
+      "user_id"
+    ]
+  },
+  {
+    "id": "PATCH /targets",
+    "query": []
+  },
+  {
+    "id": "PATCH /targets",
+    "query": []
+  },
+  {
+    "id": "GET /targets",
+    "query": [
+      "period",
+      "date"
+    ]
+  },
+  {
+    "id": "GET /targets",
+    "query": [
+      "period",
+      "date",
+      "team_id"
+    ]
+  },
+  {
+    "id": "PATCH /targets",
+    "query": []
+  },
+  {
+    "id": "GET /targets",
+    "query": [
+      "period",
+      "date",
+      "scope",
+      "team_id"
+    ]
+  },
+  {
+    "id": "PATCH /targets",
+    "query": []
+  },
+  {
     "id": "POST /expenses/policies",
     "query": []
   },
@@ -339,6 +485,10 @@
       "from",
       "to"
     ]
+  },
+  {
+    "id": "PATCH /targets",
+    "query": []
   },
   {
     "id": "GET /dashboard",

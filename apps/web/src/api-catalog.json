@@ -691,7 +691,24 @@
     "fields": [],
     "files": [],
     "download": false,
-    "query": []
+    "query": [
+      {
+        "key": "site_type",
+        "type": "text",
+        "required": false,
+        "options": [
+          "office",
+          "warehouse",
+          "customer",
+          "other"
+        ]
+      },
+      {
+        "key": "site_group",
+        "type": "text",
+        "required": false
+      }
+    ]
   },
   {
     "id": "POST /locations/geofences",
@@ -726,6 +743,22 @@
         "type": "number",
         "required": true,
         "exampleShape": null
+      },
+      {
+        "key": "site_type",
+        "type": "text",
+        "required": false,
+        "options": [
+          "office",
+          "warehouse",
+          "customer",
+          "other"
+        ]
+      },
+      {
+        "key": "site_group",
+        "type": "text",
+        "required": false
       }
     ],
     "files": [],
@@ -1408,6 +1441,11 @@
         "type": "textarea",
         "required": false,
         "exampleShape": null
+      },
+      {
+        "key": "beat_id",
+        "type": "number",
+        "required": false
       }
     ],
     "files": [
@@ -1991,11 +2029,16 @@
       },
       {
         "key": "scope",
-        "type": "select",
+        "type": "text",
+        "required": false,
         "options": [
           "mine",
           "team"
-        ],
+        ]
+      },
+      {
+        "key": "user_id",
+        "type": "number",
         "required": false
       }
     ]
@@ -2200,5 +2243,679 @@
     "files": [],
     "download": false,
     "query": []
+  },
+  {
+    "id": "GET /health",
+    "method": "GET",
+    "path": "/health",
+    "module": "devices",
+    "label": "API health",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /beats",
+    "method": "GET",
+    "path": "/beats",
+    "module": "beats",
+    "label": "Daily routes",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "work_date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /beats",
+    "method": "POST",
+    "path": "/beats",
+    "module": "beats",
+    "label": "Assign route",
+    "roles": [
+      "admin",
+      "manager"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "work_date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "client_ids",
+        "type": "array",
+        "required": true
+      },
+      {
+        "key": "optimize",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "key": "repeat",
+        "type": "text",
+        "required": false,
+        "options": [
+          "daily",
+          "weekly"
+        ]
+      },
+      {
+        "key": "occurrences",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /beats/{id}",
+    "method": "GET",
+    "path": "/beats/{id}",
+    "module": "beats",
+    "label": "Route details",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /beats/{id}/cancel",
+    "method": "POST",
+    "path": "/beats/{id}/cancel",
+    "module": "beats",
+    "label": "Cancel route",
+    "roles": [
+      "admin",
+      "manager"
+    ],
+    "fields": [],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /product-categories",
+    "method": "GET",
+    "path": "/product-categories",
+    "module": "categories",
+    "label": "Category directory",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /product-categories",
+    "method": "POST",
+    "path": "/product-categories",
+    "module": "categories",
+    "label": "Create category",
+    "roles": [
+      "admin"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "PATCH /product-categories/{id}",
+    "method": "PATCH",
+    "path": "/product-categories/{id}",
+    "module": "categories",
+    "label": "Edit category",
+    "roles": [
+      "admin"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /products",
+    "method": "GET",
+    "path": "/products",
+    "module": "products",
+    "label": "Product directory",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "category_id",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /products",
+    "method": "POST",
+    "path": "/products",
+    "module": "products",
+    "label": "Create product",
+    "roles": [
+      "admin"
+    ],
+    "fields": [
+      {
+        "key": "category_id",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "sku",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "price_paise",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "max_discount_percent",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "PATCH /products/{id}",
+    "method": "PATCH",
+    "path": "/products/{id}",
+    "module": "products",
+    "label": "Edit product",
+    "roles": [
+      "admin"
+    ],
+    "fields": [
+      {
+        "key": "category_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "sku",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "name",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "price_paise",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "max_discount_percent",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "is_active",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /orders",
+    "method": "GET",
+    "path": "/orders",
+    "module": "orders",
+    "label": "Order history",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "client_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "from",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "to",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /orders",
+    "method": "POST",
+    "path": "/orders",
+    "module": "orders",
+    "label": "Book order",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [
+      {
+        "key": "client_id",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "reference",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "items",
+        "type": "array",
+        "required": true
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /orders/{id}",
+    "method": "GET",
+    "path": "/orders/{id}",
+    "module": "orders",
+    "label": "Order details",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "POST /orders/{id}/payments",
+    "method": "POST",
+    "path": "/orders/{id}/payments",
+    "module": "orders",
+    "label": "Record received payment",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [
+      {
+        "key": "amount_paise",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "method",
+        "type": "text",
+        "required": true,
+        "options": [
+          "cash",
+          "upi",
+          "card",
+          "bank_transfer",
+          "cheque"
+        ]
+      },
+      {
+        "key": "reference",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /reports/sales",
+    "method": "GET",
+    "path": "/reports/sales",
+    "module": "sales",
+    "label": "Sales report",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "from",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "to",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "client_id",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /targets",
+    "method": "GET",
+    "path": "/targets",
+    "module": "targets",
+    "label": "Target progress",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "period",
+        "type": "text",
+        "required": true,
+        "options": [
+          "daily",
+          "weekly",
+          "monthly"
+        ]
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "scope",
+        "type": "text",
+        "required": false,
+        "options": [
+          "employees",
+          "teams"
+        ]
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "team_id",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "PATCH /targets",
+    "method": "PATCH",
+    "path": "/targets",
+    "module": "targets",
+    "label": "Set or revise goal",
+    "roles": [
+      "admin",
+      "manager"
+    ],
+    "fields": [
+      {
+        "key": "period",
+        "type": "text",
+        "required": true,
+        "options": [
+          "daily",
+          "weekly",
+          "monthly"
+        ]
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "team_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "sales_paise",
+        "type": "json",
+        "required": false
+      },
+      {
+        "key": "collections_paise",
+        "type": "json",
+        "required": false
+      },
+      {
+        "key": "visits",
+        "type": "json",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "GET /locations/site-stays",
+    "method": "GET",
+    "path": "/locations/site-stays",
+    "module": "site-stays",
+    "label": "Site stay history",
+    "roles": [
+      "admin",
+      "manager",
+      "employee"
+    ],
+    "fields": [],
+    "query": [
+      {
+        "key": "user_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "geofence_id",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "site_type",
+        "type": "text",
+        "required": false,
+        "options": [
+          "office",
+          "warehouse",
+          "customer",
+          "other"
+        ]
+      },
+      {
+        "key": "site_group",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "date",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "files": [],
+    "download": false
+  },
+  {
+    "id": "PATCH /locations/geofences/{id}",
+    "method": "PATCH",
+    "path": "/locations/geofences/{id}",
+    "module": "geofences",
+    "label": "Edit site",
+    "roles": [
+      "admin"
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "latitude",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "longitude",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "radius_m",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "site_type",
+        "type": "text",
+        "required": false,
+        "options": [
+          "office",
+          "warehouse",
+          "customer",
+          "other"
+        ]
+      },
+      {
+        "key": "site_group",
+        "type": "json",
+        "required": false
+      }
+    ],
+    "query": [],
+    "files": [],
+    "download": false
   }
 ]
