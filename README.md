@@ -1,9 +1,25 @@
-# FieldSphere / bio v2
-React 18, TypeScript, Vite, Redux Toolkit, React Router, Lucide and responsive CSS.
+# FieldSphere — React monorepo
 
-Install Node.js 20.19+ (or 22.12+), then run `npm install` and `npm run dev`. Open the URL printed by Vite. `npm run build` checks TypeScript and builds the production bundle. `npm run preview` serves the build.
+The FieldSphere UI has been organized into an **npm workspaces monorepo** without discarding its previous marketing site, dashboard, workflow demos or live employee RTK Query integration.
 
-33 existing modules use shared record CRUD, search, filtering, sorting, pagination and CSV export. Redux stores records, role and theme; localStorage persists them. The old bio-db key is imported if available on the same origin. Four demo roles, attendance punch demo and simulated location grid are included. No backend, real authentication, live GPS, biometric verification, or specialized approval workflows. The dashboard chart is illustrative. This is a React migration of the original foundation, not full Unolo parity.
+## Folder layout
 
-## Version 4
-Run npm install then npm run dev. For PWA testing run npm run build and npm run preview. See docs/STATUS.md and docs/API.md for limitations and proposed API contracts.
+```text
+apps/web/                   React + Vite + Redux app
+packages/api-client/        Sanctum RTK Query client
+packages/ui/                Shared React UI primitives
+docs/                       API docs and integration audit
+scripts/                    Integration contract checks
+```
+
+## Run
+
+```bash
+npm install
+cp apps/web/.env.example apps/web/.env
+npm run dev
+```
+
+Use `npm run build`, `npm run typecheck`, and `npm run audit:integration` for checks. The live login is at `/#/public/login`; its employee workspace is `/#/live`, while `/#/workspace` remains a local demo.
+
+**This is a monorepo migration and integration audit, not a claim that all Unolo features or backend routes work live.** Read `docs/INTEGRATION_AUDIT.md`. The Laravel backend is external and not in the repo.
