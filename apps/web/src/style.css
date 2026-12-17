@@ -22,3 +22,12 @@
 .fs-app .fs18-grid h2{border-bottom:1px solid #e5dff4;padding-bottom:10px}
 .fs-app .fs18-hero .fs18-welcome h1{text-shadow:0 2px 12px #14163080}
 @media(max-width:650px){.fs-app .fs18-hero{background-size:cover,cover,auto 65%;padding:15px}.fs-app .fs18-welcome{gap:12px}.fs-app .fs18-hero .fs-stat{backdrop-filter:blur(8px)}}
+/* V20: contain Leaflet panes and keep dialogs above workspace maps. */
+.fs-map-frame,.fs-live-map,.leaflet-container{position:relative;isolation:isolate;z-index:0;max-width:100%;min-width:0}
+.fs-drawer-backdrop{z-index:2000;isolation:isolate}
+.fs-drawer{position:relative;z-index:1;max-width:100vw;max-height:100dvh;overflow:hidden}
+.fs-drawer-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+.fs-coordinate-map{height:260px;width:100%}
+.fs-field select,.fs-field input,.fs-field textarea{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.fs-detail-field,.fs-nested-list,.fs-main{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.fs-drawer{width:100%;height:100dvh}.fs-drawer-scroll{padding:16px}.fs-coordinate-map{height:220px}.fs-detail-grid,.fs-dual-grid,.fs-operation-grid{grid-template-columns:minmax(0,1fr)!important}.fs-topbar{flex-wrap:wrap}.fs-table-scroll{width:100%;overflow-x:auto}.fs-form-bottom button{width:100%}}
