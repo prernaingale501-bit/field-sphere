@@ -1,6 +1,6 @@
 {
   "name": "field-sphere",
-  "version": "0.7.0",
+  "version": "1.3.0",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -11,6 +11,13 @@
     "build": "npm run build -w @fieldsphere/web",
     "typecheck": "npm run typecheck -w @fieldsphere/web",
     "preview": "npm run preview -w @fieldsphere/web",
-    "audit:integration": "node scripts/check-integration.mjs"
+    "audit:integration": "node scripts/check-integration.mjs",
+    "deploy": "npm run build && gh-pages -d apps/web/dist",
+    "test:contracts": "node scripts/test-contracts.mjs",
+    "test:live": "node scripts/test-live.mjs",
+    "test": "npm run audit:integration && npm run test:contracts"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }

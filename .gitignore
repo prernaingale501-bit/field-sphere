@@ -1,14 +1,12 @@
-# Dependencies & generated builds
 node_modules/
-**/node_modules/
-**/dist/
-**/.vite/
-coverage/
-# Environment and local secrets
+dist/
+.vite/
+*.local
 .env
 .env.*
-**/.env
-**/.env.*
 !.env.example
-!**/.env.example
 .DS_Store
+*.log
+coverage/
+playwright-report/
+test-results/
